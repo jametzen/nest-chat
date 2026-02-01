@@ -1,62 +1,62 @@
-import { ExecutionContext } from '@nestjs/common';
-import { createParamDecorator } from '@nestjs/common';
-import { User } from '../users/user';
+import { ExecutionContext } from "@nestjs/common";
+import { createParamDecorator } from "@nestjs/common";
+import { User } from "../users/user";
 
-describe('CurrentUser Decorator', () => {
-  it('should be defined', () => {
-    const { CurrentUser } = require('./current-user.decorator');
-    expect(CurrentUser).toBeDefined();
-  });
-
-  it('should extract user from request context', () => {
-    const testUser = new User({
-      id: 'AAA-AAA',
-      userName: 'testuser',
-      first: 'Test',
-      last: 'User',
-      token: 'test-token',
+describe("CurrentUser Decorator", () => {
+    it("should be defined", () => {
+        const { CurrentUser } = require("./current-user.decorator");
+        expect(CurrentUser).toBeDefined();
     });
 
-    const mockRequest = {
-      user: testUser,
-    };
+    it("should extract user from request context", () => {
+        const testUser = new User({
+            id: "AAA-AAA",
+            userName: "testuser",
+            first: "Test",
+            last: "User",
+            token: "test-token",
+        });
 
-    const mockExecutionContext = {
-      switchToHttp: () => ({
-        getRequest: () => mockRequest,
-      }),
-    } as unknown as ExecutionContext;
+        const mockRequest = {
+            user: testUser,
+        };
 
-    // Manually call the decorator factory function
-    const decoratorFn = (data: unknown, ctx: ExecutionContext): User => {
-      const request = ctx.switchToHttp().getRequest();
-      return request.user;
-    };
+        const mockExecutionContext = {
+            switchToHttp: () => ({
+                getRequest: () => mockRequest,
+            }),
+        } as unknown as ExecutionContext;
 
-    const result = decoratorFn(undefined, mockExecutionContext);
+        // Manually call the decorator factory function
+        const decoratorFn = (data: unknown, ctx: ExecutionContext): User => {
+            const request = ctx.switchToHttp().getRequest();
+            return request.user;
+        };
 
-    expect(result).toBe(testUser);
-    expect(result).toBeInstanceOf(User);
-  });
+        const result = decoratorFn(undefined, mockExecutionContext);
 
-  it('should return undefined when user is not present on request', () => {
-    const mockRequest = {
-      user: undefined,
-    };
+        expect(result).toBe(testUser);
+        expect(result).toBeInstanceOf(User);
+    });
 
-    const mockExecutionContext = {
-      switchToHttp: () => ({
-        getRequest: () => mockRequest,
-      }),
-    } as unknown as ExecutionContext;
+    it("should return undefined when user is not present on request", () => {
+        const mockRequest = {
+            user: undefined,
+        };
 
-    const decoratorFn = (data: unknown, ctx: ExecutionContext): User => {
-      const request = ctx.switchToHttp().getRequest();
-      return request.user;
-    };
+        const mockExecutionContext = {
+            switchToHttp: () => ({
+                getRequest: () => mockRequest,
+            }),
+        } as unknown as ExecutionContext;
 
-    const result = decoratorFn(undefined, mockExecutionContext);
+        const decoratorFn = (data: unknown, ctx: ExecutionContext): User => {
+            const request = ctx.switchToHttp().getRequest();
+            return request.user;
+        };
 
-    expect(result).toBeUndefined();
-  });
+        const result = decoratorFn(undefined, mockExecutionContext);
+
+        expect(result).toBeUndefined();
+    });
 });
