@@ -1,0 +1,11 @@
+{
+    "messages": {
+        "ts-1767250800": {
+            "id": "111-111",
+            "ts": 1767250800,
+            "fromUserId": "AAA-AAA",
+            "toChannelId": "ABC-123",
+            "contents": "Happy New Year!"
+        }
+    }
+}
