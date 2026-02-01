@@ -7,6 +7,7 @@ import {
     Param,
     Post,
     Put,
+    Query,
     Req,
     UnauthorizedException
 } from '@nestjs/common';
@@ -74,5 +75,23 @@ export class ChannelController {
         }
 
         return {"id": id, "created": ts};
+    }
+
+    @Get(":id/messages")
+    pollMessages(@Param("id") channelId: string, @Query("cursor") cursor?: string): {messages: Message[], cursor?: number}{
+        const channel = this.channelsService.getChannel(channelId);
+        if(!channel){
+            throw new NotFoundException("Unable to locate the requested channel");
+        }
+
+        const cursorValue = cursor ? parseInt(cursor, 10) : 0;
+        const messages = this.messagesService.getMessagesByChannelSince(channelId, cursorValue);
+
+        const newCursor = messages.length > 0 ? messages[messages.length - 1]['ts'] : cursorValue;
+
+        return {
+            messages,
+            cursor: newCursor
+        };
     }
 }

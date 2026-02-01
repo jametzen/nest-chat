@@ -24,4 +24,13 @@ export class MessagesService implements MessageProvider{
         // channelData[channel!.id].recentMessages.push(message!.id);
         messageData.messages[lookupKey] = message;
     }
+
+    public getMessagesByChannelSince(channelId: string, cursor: number): Message[]{
+        const messages = Object.values(messageData.messages)
+            .filter((msg) => msg.toChannelId === channelId && msg.ts > cursor)
+            .sort((a, b) => a.ts - b.ts)
+            .map((msg) => new Message(msg));
+
+        return messages;
+    }
 }
