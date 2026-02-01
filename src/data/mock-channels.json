@@ -3,6 +3,10 @@
         "name": "Jeremiah's lily pad",
         "type": "Channel",
         "createdOn": "2026-01-01",
-        "currentSubject": "Test test"
+        "currentSubject": "Test test",
+        "members": [
+            "AAA-AAA"
+        ],
+        "recentMessages": ["111-111"]
     }
 }
