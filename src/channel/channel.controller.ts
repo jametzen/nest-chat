@@ -3,6 +3,7 @@ import {ChannelsService} from "../channels-service/channels.service";
 import {Channel} from "./channel";
 import channelData from "../data/mock-channels.json";
 import messageData from "../data/mock-messages.json";
+import userData from "../data/mock-users.json";
 import {Message} from "../message/message";
 import {v7 as uuidv7} from 'uuid';
 
@@ -28,13 +29,14 @@ export class ChannelController {
         const ts = Date.now();
         const id = uuidv7();
         const key = `ts-${ts}-${id}`;
-        const token = request.headers["authorization"];
-        // TODO: get userId based on token.
+        const token = request.headers["authorization"].replace("Bearer", "").trim();
+        console.debug(`Token: ${token}`);
+        const user = Object.values(userData).find((usr) => usr.token === token);
 
         const message = new Message({
             id,
             ts,
-            fromUserId: "AAA-AAA",
+            fromUserId: user!.id,
             toChannelId: channelId,
             contents: incomingMessage.contents
         });
