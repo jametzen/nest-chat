@@ -14,4 +14,8 @@ export class ChannelsService implements ChannelProvider{
 
         return new Channel(channelData[id]);
     }
+
+    public addRecentMessage(channelId, messageId){
+        channelData[channelId].recentMessages.push(messageId);
+    }
 }

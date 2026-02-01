@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import {MessageProvider} from "../data/message-port";
 import {Message} from "../message/message";
 import messageData from "../data/mock-messages.json";
+import channelData from "../data/mock-channels.json";
+import {Channel} from "../channel/channel";
 
 @Injectable()
 export class MessagesService implements MessageProvider{
@@ -16,5 +18,10 @@ export class MessagesService implements MessageProvider{
         const message = new Message(foundMessage);
 
         return message;
+    }
+
+    public postMessage(lookupKey: string, message: Message){
+        // channelData[channel!.id].recentMessages.push(message!.id);
+        messageData.messages[lookupKey] = message;
     }
 }

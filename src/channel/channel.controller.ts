@@ -1,4 +1,15 @@
-import {Body, Controller, Get, NotFoundException, Param, Post, Put, Req} from '@nestjs/common';
+import {
+    Body,
+    Controller,
+    Get,
+    InternalServerErrorException,
+    NotFoundException,
+    Param,
+    Post,
+    Put,
+    Req,
+    UnauthorizedException
+} from '@nestjs/common';
 import {ChannelsService} from "../channels-service/channels.service";
 import {Channel} from "./channel";
 import channelData from "../data/mock-channels.json";
@@ -6,11 +17,13 @@ import messageData from "../data/mock-messages.json";
 import userData from "../data/mock-users.json";
 import {Message} from "../message/message";
 import {v7 as uuidv7} from 'uuid';
+import {UsersService} from "../users/users.service";
+import {MessagesService} from "../messages-service/messages.service";
 
 // Not placing the ID param at the top of the controller to leave room for things like creating a channel.
 @Controller('channel')
 export class ChannelController {
-    constructor(private channelsService: ChannelsService){}
+    constructor(private channelsService: ChannelsService, private usersService: UsersService, private messagesService: MessagesService){}
 
     @Get(":id")
     getChannel(@Param("id") id: string): Channel{
@@ -25,13 +38,21 @@ export class ChannelController {
 
     // TODO: Validation pipe? Types for the incoming message format
     @Put(":id")
-    postMessage(@Req() request: Request, @Param("id") channelId: string, @Body()incomingMessage: any/* Partial<Message> */): string{
+    postMessage(@Req() request: Request, @Param("id") channelId: string, @Body()incomingMessage: any/* Partial<Message> */): {id: string, created: number}{
         const ts = Date.now();
         const id = uuidv7();
         const key = `ts-${ts}-${id}`;
         const token = request.headers["authorization"].replace("Bearer", "").trim();
-        console.debug(`Token: ${token}`);
-        const user = Object.values(userData).find((usr) => usr.token === token);
+
+        const user = this.usersService.getByToken(token);
+        if(!user){
+            throw new UnauthorizedException();
+        }
+
+        const channel = this.channelsService.getChannel(channelId);
+        if(!channel){
+            throw new NotFoundException("Unable to locate the requested channel");
+        }
 
         const message = new Message({
             id,
@@ -42,9 +63,16 @@ export class ChannelController {
         });
 
         // TODO: Save this next to/over mock data?
-        channelData[channelId].recentMessages.push(id);
-        messageData.messages[key] = message;
+        // channelData[channelId].recentMessages.push(id);
+        // messageData.messages[key] = message;
+        try{
+            this.messagesService.postMessage(key, message);
+            this.channelsService.addRecentMessage(channelId, id);
+        }
+        catch(e: any){
+            throw new InternalServerErrorException("An error occurred while posting your message");
+        }
 
-        return id;
+        return {"id": id, "created": ts};
     }
 }
