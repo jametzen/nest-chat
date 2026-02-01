@@ -1,0 +1,142 @@
+{
+	"info": {
+		"_postman_id": "8d67afc3-17a7-496a-b3a6-c423b1d1fbf7",
+		"name": "Nest Chat",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "13072256"
+	},
+	"item": [
+		{
+			"name": "Get Channel Data",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "Abc123xyz!#454",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/channel/ABC-123",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"channel",
+						"ABC-123"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Message",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "Abc123xyz!#454",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/message/111-111",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"message",
+						"111-111"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Messages For Channel",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "Abc123xyz!#454",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/channel/ABC-123/messages?cursor=1769922671",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"channel",
+						"ABC-123",
+						"messages"
+					],
+					"query": [
+						{
+							"key": "cursor",
+							"value": "1769922671"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Post Message",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "Abc123xyz!#454",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contents\": \"What's up everyone?\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:3000/channel/ABC-123",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"channel",
+						"ABC-123"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
