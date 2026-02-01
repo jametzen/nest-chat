@@ -20,6 +20,7 @@ import {Message} from "../message/message";
 import {v7 as uuidv7} from 'uuid';
 import {UsersService} from "../users/users.service";
 import {MessagesService} from "../messages-service/messages.service";
+import {MessageValidationPipe} from "../message/message-validation.pipe";
 
 // Not placing the ID param at the top of the controller to leave room for things like creating a channel.
 @Controller('channel')
@@ -37,9 +38,8 @@ export class ChannelController {
         return channel;
     }
 
-    // TODO: Validation pipe? Types for the incoming message format
     @Put(":id")
-    postMessage(@Req() request: Request, @Param("id") channelId: string, @Body()incomingMessage: any/* Partial<Message> */): {id: string, created: number}{
+    postMessage(@Req() request: Request, @Param("id") channelId: string, @Body(new MessageValidationPipe()) incomingMessage: Message): {id: string, created: number}{
         const ts = Date.now();
         const id = uuidv7();
         const key = `ts-${ts}-${id}`;
